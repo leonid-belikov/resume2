@@ -47,6 +47,7 @@ Everything in the repository is English, with no Russian: code and comments, bra
 
 - Plan first and wait for explicit approval, unless the request fully determines the diff (no choices about what to add, remove or rewrite).
 - Work on a new branch named `<type>/agt-<N>-<topic>`, where `AGT-<N>` is the Linear issue (e.g. `chore/agt-5-linear-mcp`). Never commit to `main`.
+- Create and edit files with the Edit and Write tools, not with shell redirection, heredocs, `sed -i` or scripts. Exceptions: commands that create or change files as a side effect (package installs and lockfiles, codegen, builds, linters and formatters with `--fix` or `--write`), and moving or deleting files with `git mv` and `git rm`.
 - Keep commits small. Stage explicit paths (`git add <files>`), never `git add -A`.
 - Before saying the branch is ready, run every available check (tests, lint, typecheck, build) and fix failures.
 - Never push and never merge. When the branch is ready, say so and wait; after the human pushes, open the PR with `gh pr create`.
