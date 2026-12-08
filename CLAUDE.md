@@ -12,6 +12,7 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 - `npm run preview` runs the build in the local Workers runtime; `npm run deploy` deploys `test` (CI does this on pushes to `main`).
 - Workers Free plan: the compressed Worker must stay under 3 MiB.
 - OpenNext caching (ISR, incremental cache) and image optimization are not set up, so do not use `next/image` with the default loader or ISR.
+- Styling: Tailwind CSS v4. Design tokens live in the `@theme` block of `app/globals.css`; components use token utilities, never hex values. Type sizes are mobile-first: base values are mobile, larger ones apply from `md`. Fonts load via `next/font/google` in `app/layout.tsx`.
 - Content is stored in the repository. No database, blog or CMS.
 - Verify Next.js details against the current documentation when planning. Docs matching the installed version ship in `node_modules/next/dist/docs/`.
 
@@ -22,9 +23,10 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 
 ## Folder structure
 
-- `app/`: Next.js App Router routes (`layout.tsx`, `page.tsx`) and their component tests (`*.test.tsx`, next to the component).
+- `app/`: Next.js App Router routes (`layout.tsx`, `page.tsx`) and their component tests (`*.test.tsx`, next to the component); `globals.css` holds Tailwind and the design tokens.
+- `app/_components/`: shared components (site header, mobile menu, footer, home page sections) and their tests.
 - `public/`: static files served as Workers assets; `_headers` sets caching headers for them.
-- Root config: `next.config.ts`, `open-next.config.ts` (OpenNext adapter), `wrangler.jsonc` (Worker and environments), `vitest.config.mts` and `vitest.setup.ts` (tests), `tsconfig.json`, `eslint.config.mjs`, `.nvmrc` (Node version for CI and local development).
+- Root config: `next.config.ts`, `open-next.config.ts` (OpenNext adapter), `wrangler.jsonc` (Worker and environments), `vitest.config.mts` and `vitest.setup.ts` (tests), `postcss.config.mjs` (Tailwind), `tsconfig.json`, `eslint.config.mjs`, `.nvmrc` (Node version for CI and local development).
 - `docs/`: `brief.md` (project intent) and the PDF CV that the site offers as a download.
 - `tests/`: unit tests for scripts (`*.test.ts`).
 

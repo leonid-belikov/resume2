@@ -1,21 +1,22 @@
 # Brief: portfolio site
 
-Updated: 2026-11-26. This is the project's Intent: goal, audience, site structure, content and MVP criteria. Agent rules and technical conventions live in `CLAUDE.md`.
+Updated: 2026-12-08. This is the project's Intent: goal, audience, site structure, content and MVP criteria. Agent rules and technical conventions live in `CLAUDE.md`.
 
 ## Goal and audience
-- Primary audience: recruiters and employers.
-- Purpose: present Leonid as a frontend developer (8 years) who works with an AI-assisted process.
-- Core idea: the evolution from a "classical" programmer with deep experience into a developer amplified by agentic coding. The site should show the best of both schools: a deep understanding of fundamentals and the speed gained from automation.
+- Primary audience: clients looking for web development or consulting. The site is a services showcase: who Leonid is, what he offers, how to get in touch.
+- Recruiters and employers are a secondary audience; they go to `/about`, which presents Leonid as a frontend developer (8 years) and offers the CV.
+- Core idea: the evolution from a "classical" programmer with deep experience into a developer who leads AI agents. The home page shows it as an echo ("Now leading agents."); the before/now view lives on `/about`.
 
 ## Language
 - English only.
 
 ## Site structure
-- **Home page**: hero, short about, brief mentions of projects with links to their pages, experience/skills, contacts.
+- **Home page** (`/`): hero, engagement formats with links to `/services`, contacts in the footer.
+- **Services** (`/services`): engagement formats in detail.
+- **About** (`/about`): for recruiters; before/now view of the work, experience, CV download.
+- **Products**: shown in the navigation as "Soon", no page yet.
 - **Project page** (one per project): detailed description. Template: problem → solution → stack → links.
-- **Contacts**: LinkedIn, GitHub, Telegram, email. The CV link downloads a PDF file.
-
-Assumption: experience/skills stay on the home page as short blocks, with no separate pages.
+- **Contacts** (footer on every page): email, LinkedIn, GitHub, Telegram.
 
 ## Content
 - There are no finished projects to show yet. Ideas exist; building them is a set of separate tasks later.
