@@ -1,0 +1,73 @@
+@import "tailwindcss" source(".");
+
+/* Tokens from the design tokens doc. Type sizes are mobile-first: the base
+   values are the mobile sizes, the doc's clamp values apply from md (below). */
+@theme {
+  --color-paper: #F6F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFEDE8;
+  --color-placeholder: #ECEAE4;
+  --color-ink: #1B1A18;
+  --color-ink-soft: #4E4A43;
+  --color-ink-muted: #66635D;
+  --color-ink-disabled: #8A867E;
+  --color-line: #E2DFD8;
+  --color-line-strong: #D6D2C9;
+  --color-status-open: #2F7A4F;
+  --color-ai-accent: #4C33C2;
+  --color-ai-marker: rgb(155 137 240 / 0.25);
+  --color-ai-sticker: #DDD4FC;
+  --color-ai-sticker-ink: #2F2D2A;
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-courier-prime), "Courier New", monospace;
+
+  --text-display: 3rem;
+  --text-display--line-height: 1.05;
+  --text-headline: 2.125rem;
+  --text-headline--line-height: 1.1;
+  --text-h2: 1.875rem;
+  --text-subtitle: 1.5rem;
+  --text-subtitle--line-height: 1.3;
+  --text-card-title: 1.3125rem;
+  --text-format-title: 1.1875rem;
+  --text-lead: 1.125rem;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-card: 1rem;
+  --text-card--line-height: 1.6;
+  --text-ui: 0.9375rem;
+  --text-small: 0.875rem;
+  --text-label: 0.8125rem;
+  --text-badge: 0.6875rem;
+
+  --radius-tile: 0.875rem;
+  --radius-media: 1.25rem;
+  --radius-sticker: 3px;
+
+  --shadow-sticker-chip: 0 1px 2px rgb(27 26 24 / 0.16), 0 3px 8px rgb(60 40 140 / 0.12);
+  --shadow-sticker-card: 0 2px 4px rgb(27 26 24 / 0.10), 0 12px 24px rgb(60 40 140 / 0.14);
+
+  --container-content: 70rem;
+}
+
+/* Links look as in the canvas: underlined, soft ink. */
+@layer base {
+  a {
+    color: var(--color-ink-soft);
+    text-decoration-line: underline;
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --text-display: clamp(3rem, 7vw, 5.25rem);
+    --text-headline: clamp(2.5rem, 5.6vw, 4.25rem);
+    --text-headline--line-height: 1.06;
+    --text-subtitle: clamp(1.5rem, 3vw, 1.875rem);
+  }
+}
