@@ -1,3 +1,5 @@
+/* Tailwind v4 is configured here, not in tailwind.config. source(".") limits
+   class name scanning to app/, where all components live. */
 @import "tailwindcss" source(".");
 
 /* Tokens from the design tokens doc. Type sizes are mobile-first: the base
