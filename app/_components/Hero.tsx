@@ -75,7 +75,7 @@ export default function Hero() {
   const isMarked = reduced || marked;
   const layerOn = reduced || count > 0;
 
-  // Reduced-motion `motion-reduce:` classes show the final state before hydration.
+  // The final state is also set in CSS so it shows before hydration.
   return (
     <section className="grid grid-cols-1 [grid-template-areas:'portrait'_'text'_'link'] lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-12 lg:[grid-template-areas:'text_portrait'_'text_link']">
       <div className="mt-12 flex min-w-0 flex-col gap-5 [grid-area:text] lg:mt-0 lg:self-center">
