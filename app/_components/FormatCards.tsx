@@ -1,12 +1,6 @@
 import Link from "next/link";
+import { engagementFormats } from "../_content/formats";
 import ArrowIcon from "./ArrowIcon";
-
-const formats = [
-  { id: "one-off", title: "One-off task", text: "A fix, a feature or an audit." },
-  { id: "short-term", title: "Short-term project", text: "A few weeks, a defined scope." },
-  { id: "long-term", title: "Long-term engagement", text: "Part of your team, month to month." },
-  { id: "consulting", title: "Consulting", text: "Architecture, code review, team workflow." },
-];
 
 export default function FormatCards() {
   return (
@@ -14,7 +8,7 @@ export default function FormatCards() {
       aria-label="Engagement formats"
       className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3"
     >
-      {formats.map((format) => (
+      {engagementFormats.map((format) => (
         <Link
           key={format.id}
           href={`/services#${format.id}`}
@@ -26,7 +20,7 @@ export default function FormatCards() {
             </span>
             <ArrowIcon size={16} className="text-ink-muted" />
           </span>
-          <span className="text-small/normal text-ink-muted">{format.text}</span>
+          <span className="text-small/normal text-ink-muted">{format.summary}</span>
         </Link>
       ))}
     </nav>
