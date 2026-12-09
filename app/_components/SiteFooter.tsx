@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-
-const socialClass = "inline-flex min-h-11 items-center";
+import { email, socialLinks } from "../_content/contacts";
 
 export default function SiteFooter({ action }: { action?: ReactNode }) {
   return (
@@ -11,20 +10,20 @@ export default function SiteFooter({ action }: { action?: ReactNode }) {
             Get in touch
           </h2>
           <div className="flex min-h-11 items-center">
-            <a href="mailto:belikov.webdev@gmail.com" className="text-lead text-ink">
-              belikov.webdev@gmail.com
+            <a href={`mailto:${email}`} className="text-lead text-ink">
+              {email}
             </a>
           </div>
           <div className="flex flex-wrap justify-between gap-x-6 text-ui md:justify-start">
-            <a href="https://www.linkedin.com/in/belikov-frontend" className={socialClass}>
-              LinkedIn
-            </a>
-            <a href="https://github.com/leonid-belikov" className={socialClass}>
-              GitHub
-            </a>
-            <a href="https://t.me/belikov_LL" className={socialClass}>
-              Telegram
-            </a>
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="inline-flex min-h-11 items-center"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
           {action}
         </div>

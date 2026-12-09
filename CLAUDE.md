@@ -25,6 +25,7 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 
 - `app/`: Next.js App Router routes (`layout.tsx`, `page.tsx`) and their component tests (`*.test.tsx`, next to the component); `globals.css` holds Tailwind and the design tokens.
 - `app/_components/`: shared components (site header, mobile menu, footer, home page sections) and their tests.
+- `app/_content/`: typed site content shared between components and pages (engagement formats, contacts).
 - `public/`: static files served as Workers assets; `_headers` sets caching headers for them.
 - Root config: `next.config.ts`, `open-next.config.ts` (OpenNext adapter), `wrangler.jsonc` (Worker and environments), `vitest.config.mts` and `vitest.setup.ts` (tests), `postcss.config.mjs` (Tailwind), `tsconfig.json`, `eslint.config.mjs`, `.nvmrc` (Node version for CI and local development).
 - `docs/`: `brief.md` (project intent) and the PDF CV that the site offers as a download.
