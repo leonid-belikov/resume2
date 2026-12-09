@@ -1,0 +1,36 @@
+import { expect, test } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import SiteHeader from "./SiteHeader";
+
+function desktopNav() {
+  render(<SiteHeader />);
+  // The mobile panel is hidden while closed, so only the desktop nav is exposed.
+  return within(screen.getByRole("navigation", { name: "Main" }));
+}
+
+test("links the name to the home page", () => {
+  render(<SiteHeader />);
+  expect(
+    screen.getByRole("link", { name: "Leonid Belikov" }).getAttribute("href"),
+  ).toBe("/");
+});
+
+test("links Services, About and Contact", () => {
+  const nav = desktopNav();
+  expect(nav.getByRole("link", { name: "Services" }).getAttribute("href")).toBe(
+    "/services",
+  );
+  expect(nav.getByRole("link", { name: "About" }).getAttribute("href")).toBe(
+    "/about",
+  );
+  expect(nav.getByRole("link", { name: "Contact" }).getAttribute("href")).toBe(
+    "#contact",
+  );
+});
+
+test("marks Products as disabled with a Soon badge, not a real link", () => {
+  const products = desktopNav().getByRole("link", { name: "Products Soon" });
+  expect(products.tagName).toBe("SPAN");
+  expect(products.hasAttribute("href")).toBe(false);
+  expect(products.getAttribute("aria-disabled")).toBe("true");
+});

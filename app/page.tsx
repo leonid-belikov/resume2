@@ -1,8 +1,11 @@
+import FormatCards from "./_components/FormatCards";
+import Hero from "./_components/Hero";
+
 export default function Home() {
   return (
-    <main>
-      <h1>Leonid Belikov</h1>
-      <p>Frontend developer. Site under construction.</p>
+    <main className="flex flex-1 flex-col gap-10 pt-8 pb-12 lg:gap-12 lg:pt-18">
+      <Hero />
+      <FormatCards />
     </main>
   );
 }
