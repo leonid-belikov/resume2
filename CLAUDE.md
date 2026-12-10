@@ -20,12 +20,13 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 
 - Comment only non-obvious decisions specific to this project. Do not explain how frameworks or libraries work, and do not comment the obvious.
 - Keep comments short. Put detailed rationale in the plan and the PR description.
+- Answer a reviewer's question about code in the PR reply; change code comments only when the answer is a project-specific decision.
 
 ## Folder structure
 
 - `app/`: Next.js App Router routes (`layout.tsx`, `page.tsx`) and their component tests (`*.test.tsx`, next to the component); `globals.css` holds Tailwind and the design tokens.
 - `app/_components/`: shared components (site header, mobile menu, footer, home page sections) and their tests.
-- `app/_content/`: typed site content shared between components and pages (engagement formats, contacts).
+- `app/_content/`: typed site content shared between components and pages (engagement formats, contacts). Keep site content (lists, links, contacts, copy reused across pages) here as typed exports, not inline in components; tests import the same data instead of repeating literals.
 - `public/`: static files served as Workers assets; `_headers` sets caching headers for them.
 - Root config: `next.config.ts`, `open-next.config.ts` (OpenNext adapter), `wrangler.jsonc` (Worker and environments), `vitest.config.mts` and `vitest.setup.ts` (tests), `postcss.config.mjs` (Tailwind), `tsconfig.json`, `eslint.config.mjs`, `.nvmrc` (Node version for CI and local development).
 - `docs/`: `brief.md` (project intent) and the PDF CV that the site offers as a download.
@@ -56,6 +57,7 @@ Everything in the repository is English, with no Russian: code and comments, bra
 - Never push and never merge. When the branch is ready, say so and wait; after the human pushes, open the PR with `gh pr create`.
 - After the PR is merged, do not switch branches, pull or delete branches. Cleanup is done by the human; if asked, reply with the commands to run instead.
 - PR description: what and why, assumptions, how it was verified (for each acceptance criterion of the issue: the evidence, or "not verifiable before merge"; when the diff itself is the evidence, as for docs or config changes, write "see the diff"), issues noticed out of scope, `Fixes <ISSUE-ID>`.
+- Start every PR comment or reply you post with `🤖 **Claude Code:**`.
 - If CI exists, read `gh pr checks` and fix failures on the same branch.
 
 ## Linear
@@ -64,6 +66,7 @@ Everything in the repository is English, with no Russian: code and comments, bra
 - Move the issue: `Implementation` right after plan approval (sessions start in plan mode, where Linear writes are blocked), `Push` when the branch is ready, back to `Implementation` on review fixes. Never set `Plan`, `Review`, `Retro` or `Done`.
 - When updating the issue, change only its status. Never edit the title, description or other fields; propose changes in the session instead.
 - Comment on the issue with the approved plan summary and the PR link.
+- Start every issue comment you post with `🤖 **Claude Code:**`.
 - Work only on the given issue. Do not create, delete or change other issues or projects.
 - Everything in Linear is in English.
 - Test hooks by piping sample JSON into the hook script; never make real MCP calls that change data to test them.
