@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Courier_Prime, Inter, Newsreader } from "next/font/google";
+import FooterResumeAction from "./_components/FooterResumeAction";
 import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import "./globals.css";
@@ -38,7 +39,7 @@ export default function RootLayout({
           <SiteHeader />
           {children}
         </div>
-        <SiteFooter />
+        <SiteFooter action={<FooterResumeAction />} />
       </body>
     </html>
   );
