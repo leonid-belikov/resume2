@@ -43,7 +43,7 @@ Updated: 2026-12-08. This is the project's Intent: goal, audience, site structur
 - No mockups yet. Direction and references are discussed after the stack is chosen. Figma MCP is connected when needed, via `.mcp.json`.
 
 ## CV
-- The PDF CV is already in `docs/` and is used at the start. It will be revised before the production release.
+- The PDF CV is in `public/` and is used at the start. It will be revised before the production release.
 
 ## Open questions
 - Production domain is not chosen yet (a separate task).
