@@ -50,6 +50,7 @@ Everything in the repository is English, with no Russian: code and comments, bra
 ## Process
 
 - Plan first and wait for explicit approval, unless the request fully determines the diff (no choices about what to add, remove or rewrite).
+- When a plan adds or changes content types in `app/_content/`, show the TypeScript types in the plan and tie each field to an acceptance criterion or the design.
 - Work on a new branch named `<type>/agt-<N>-<topic>`, where `AGT-<N>` is the Linear issue (e.g. `chore/agt-5-linear-mcp`). Never commit to `main`.
 - Create and edit files with the Edit and Write tools, not with shell redirection, heredocs, `sed -i` or scripts. Exceptions: commands that create or change files as a side effect (package installs and lockfiles, codegen, builds, linters and formatters with `--fix` or `--write`), and moving or deleting files with `git mv` and `git rm`.
 - Keep commits small. Stage explicit paths (`git add <files>`), never `git add -A`.
@@ -91,3 +92,4 @@ Everything in the repository is English, with no Russian: code and comments, bra
 - Bug: write a failing test first.
 - Logic: add tests together with the code.
 - UI: verify by build and screenshot.
+- UI: compare each section with the design board's values (spacing, sizes, alignment) and list every mismatch; a downscaled full-page screenshot alone does not prove a match. If the board's values are not available in the session, ask the human for them before comparing, and do not report a match without them.
