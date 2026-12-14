@@ -14,7 +14,7 @@ export type AboutHeroContent = {
   name: TextItem;
   title: TextItem;
   aiLine: TextItem;
-  availability: ViewItem & { role: string; location: string };
+  availability: TextItem & { additionalText: string };
 };
 
 export const aboutHero: AboutHeroContent = {
@@ -22,8 +22,8 @@ export const aboutHero: AboutHeroContent = {
   title: { text: "Senior Frontend Engineer", view: "both" },
   aiLine: { text: "Now amplified by Agentic SDLC", view: "now" },
   availability: {
-    role: "Open to Senior Frontend / Product Engineer roles",
-    location: "Remote or Belgrade",
+    text: "Open to Senior Frontend / Product Engineer roles",
+    additionalText: "Remote or Belgrade",
     view: "both",
   },
 };
@@ -48,7 +48,8 @@ export const summaryParagraphs: TextItem[] = [
 ];
 
 export type Skill = ViewItem & { name: string };
-export type SkillGroup = ViewItem & { name: string; skills: Skill[] };
+/** Groups show in every view; their skills carry the view marks. */
+export type SkillGroup = { name: string; skills: Skill[] };
 
 const both = (...names: string[]): Skill[] =>
   names.map((name) => ({ name, view: "both" }));
@@ -56,7 +57,6 @@ const both = (...names: string[]): Skill[] =>
 export const skillGroups: SkillGroup[] = [
   {
     name: "Core",
-    view: "both",
     skills: [
       ...both("TypeScript", "React", "Zustand", "Redux", "React Query", "Radix UI", "Tailwind CSS"),
       { name: "Next.js", view: "now" },
@@ -64,12 +64,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Browser APIs",
-    view: "both",
     skills: both("WebCodecs", "Web Workers", "SharedArrayBuffer", "OPFS", "Web Audio API", "Canvas"),
   },
   {
     name: "Product & tooling",
-    view: "both",
     skills: [
       ...both("Sentry", "Google Analytics", "Amplitude", "Feature flags", "Figma", "Chrome DevTools"),
       { name: "CI/CD", view: "now" },
@@ -77,7 +75,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "AI-assisted development",
-    view: "both",
     skills: [
       ...both("Cursor", "AI code review"),
       { name: "Claude Code", view: "now" },

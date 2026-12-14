@@ -10,7 +10,7 @@ import {
 const sections: Record<string, ViewItem[]> = {
   hero: Object.values(aboutHero),
   summary: summaryParagraphs,
-  skills: [...skillGroups, ...skillGroups.flatMap((g) => g.skills)],
+  skills: skillGroups.flatMap((g) => g.skills),
   highlights,
 };
 

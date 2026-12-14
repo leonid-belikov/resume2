@@ -38,9 +38,9 @@ export default function AboutHero({ mode }: { mode: ViewMode }) {
                 className="size-2 flex-none -translate-y-px rounded-full bg-status-open"
               />
               <span>
-                <span className="block">{availability.role}</span>
+                <span className="block">{availability.text}</span>
                 <span className="block text-ink-muted">
-                  {availability.location}
+                  {availability.additionalText}
                 </span>
               </span>
             </p>

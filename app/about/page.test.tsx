@@ -23,18 +23,17 @@ function accessibleText(text: string, exact = true) {
 test("renders every both and now item and no before item", () => {
   render(<About />);
   const items = [
-    ...Object.values(aboutHero).map((item) => ({
-      ...item,
-      text: "text" in item ? item.text : item.role,
-    })),
+    ...Object.values(aboutHero),
     ...summaryParagraphs,
-    ...skillGroups.map((g) => ({ ...g, text: g.name })),
     ...skillGroups.flatMap((g) => g.skills).map((s) => ({ ...s, text: s.name })),
   ];
   for (const item of items) {
     expect(accessibleText(item.text).length > 0, item.text).toBe(
       isShown(item, MODE),
     );
+  }
+  for (const group of skillGroups) {
+    expect(accessibleText(group.name).length > 0, group.name).toBe(true);
   }
   for (const card of highlights) {
     expect(

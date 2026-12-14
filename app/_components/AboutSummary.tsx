@@ -36,10 +36,11 @@ export default function AboutSummary({ mode }: { mode: ViewMode }) {
             Skills
           </h3>
           <dl className="flex flex-col gap-5 lg:gap-3.5">
-            {skillGroups.filter((g) => isShown(g, mode)).map((group) => (
+            {skillGroups.map((group) => (
+              // Rows keep room for a wrapped line of AI stickers so groups stay evenly spaced.
               <div
                 key={group.name}
-                className="grid grid-cols-1 items-start gap-2.5 lg:grid-cols-[200px_1fr] lg:gap-x-6 lg:gap-y-2"
+                className="grid grid-cols-1 items-start gap-2.5 lg:min-h-18 lg:grid-cols-[200px_1fr] lg:gap-x-6 lg:gap-y-2"
               >
                 <dt className="text-small/[1.3] text-ink-soft lg:pt-[7px]">
                   {group.name}
