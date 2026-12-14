@@ -1,45 +1,6 @@
-import {
-  highlights,
-  isShown,
-  type Highlight,
-  type ViewMode,
-} from "../_content/about";
-
-function Card({ item }: { item: Highlight }) {
-  return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6 [grid-area:1/1]">
-      <h3 className="font-serif text-card-title font-medium text-ink">
-        {item.title}
-      </h3>
-      <p className="text-card text-ink-soft">{item.body}</p>
-    </div>
-  );
-}
-
-function Sticker({ item }: { item: Highlight }) {
-  return (
-    <div className="relative top-[15px] z-1 flex min-h-68 -rotate-[1.2deg] flex-col gap-2.5 self-start rounded-sticker bg-ai-sticker p-6 font-mono shadow-sticker-card [grid-area:1/1]">
-      <h3 className="text-card/[1.5] font-bold tracking-[2px] text-ink uppercase">
-        {item.title}
-      </h3>
-      <p className="text-ui/[1.65] text-ai-sticker-ink">
-        {item.body}
-        {item.link && (
-          <>
-            {" "}
-            <a
-              href={item.link.href}
-              className="text-ink underline-offset-3"
-            >
-              {item.link.label}
-            </a>
-            .
-          </>
-        )}
-      </p>
-    </div>
-  );
-}
+import { highlights, isShown, type ViewMode } from "../_content/about";
+import HighlightCard from "./HighlightCard";
+import HighlightSticker from "./HighlightSticker";
 
 export default function AboutHighlights({ mode }: { mode: ViewMode }) {
   const coveringSticker = (id: string) =>
@@ -53,16 +14,20 @@ export default function AboutHighlights({ mode }: { mode: ViewMode }) {
       return [
         <div key={item.id} className="grid">
           <div aria-hidden="true" inert className="grid [grid-area:1/1]">
-            <Card item={item} />
+            <HighlightCard item={item} />
           </div>
-          <Sticker item={sticker} />
+          <HighlightSticker item={sticker} />
         </div>,
       ];
     }
     if (!isShown(item, mode)) return [];
     return [
       <div key={item.id} className="grid">
-        {item.view === "now" ? <Sticker item={item} /> : <Card item={item} />}
+        {item.view === "now" ? (
+          <HighlightSticker item={item} />
+        ) : (
+          <HighlightCard item={item} />
+        )}
       </div>,
     ];
   });
