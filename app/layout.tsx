@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Courier_Prime, Inter, Newsreader } from "next/font/google";
+import FooterResumeAction from "./_components/FooterResumeAction";
 import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import "./globals.css";
@@ -14,7 +15,7 @@ const newsreader = Newsreader({
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "700"],
   variable: "--font-courier-prime",
 });
 
@@ -38,7 +39,7 @@ export default function RootLayout({
           <SiteHeader />
           {children}
         </div>
-        <SiteFooter />
+        <SiteFooter action={<FooterResumeAction />} />
       </body>
     </html>
   );

@@ -9,10 +9,11 @@ export default function SiteFooter({ action }: { action?: ReactNode }) {
           <h2 className="font-serif text-h2 font-medium text-ink">
             Get in touch
           </h2>
-          <div className="flex min-h-11 items-center">
+          <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-5">
             <a href={`mailto:${email}`} className="text-lead text-ink">
               {email}
             </a>
+            {action}
           </div>
           <div className="flex flex-wrap justify-between gap-x-6 text-ui md:justify-start">
             {socialLinks.map((link) => (
@@ -25,7 +26,6 @@ export default function SiteFooter({ action }: { action?: ReactNode }) {
               </a>
             ))}
           </div>
-          {action}
         </div>
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-5 text-label text-ink-muted">
           <p>© 2026 Leonid Belikov</p>
