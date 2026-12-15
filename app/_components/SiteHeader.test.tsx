@@ -28,6 +28,16 @@ test("links Services, About and Contact", () => {
   );
 });
 
+test("has no view switch unless one is passed", () => {
+  render(<SiteHeader />);
+  expect(screen.queryByRole("group", { name: /view mode/i })).toBeNull();
+});
+
+test("shows the view switch passed by the page", () => {
+  render(<SiteHeader viewSwitch={<div role="group" aria-label="View mode" />} />);
+  expect(screen.getByRole("group", { name: "View mode" })).toBeDefined();
+});
+
 test("marks Products as disabled with a Soon badge, not a real link", () => {
   const products = desktopNav().getByRole("link", { name: "Products Soon" });
   expect(products.tagName).toBe("SPAN");

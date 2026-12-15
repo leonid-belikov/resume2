@@ -1,17 +1,23 @@
+import { connection } from "next/server";
 import AboutHero from "../_components/AboutHero";
 import AboutHighlights from "../_components/AboutHighlights";
 import AboutSummary from "../_components/AboutSummary";
-import type { ViewMode } from "../_content/about";
+import SiteHeader from "../_components/SiteHeader";
+import ViewSwitch from "../_components/ViewSwitch";
 
-// Fixed until the before/now switch is added.
-const MODE: ViewMode = "now";
-
-export default function About() {
+export default async function About() {
+  // Render per request: the view mode comes from `?view`, so the first paint shows it.
+  await connection();
   return (
-    <main className="flex flex-1 flex-col pb-8">
-      <AboutHero mode={MODE} />
-      <AboutSummary mode={MODE} />
-      <AboutHighlights mode={MODE} />
-    </main>
+    <>
+      <SiteHeader viewSwitch={<ViewSwitch />} />
+      <div className="page-container flex flex-1 flex-col">
+        <main className="flex flex-1 flex-col pb-8">
+          <AboutHero />
+          <AboutSummary />
+          <AboutHighlights />
+        </main>
+      </div>
+    </>
   );
 }

@@ -1,34 +1,34 @@
-import { highlights, isShown, type ViewMode } from "../_content/about";
+import { highlights } from "../_content/about";
+import CoveredCard from "./CoveredCard";
 import HighlightCard from "./HighlightCard";
 import HighlightSticker from "./HighlightSticker";
+import ModeItem from "./ModeItem";
 
-export default function AboutHighlights({ mode }: { mode: ViewMode }) {
-  const coveringSticker = (id: string) =>
-    highlights.find((h) => h.covers === id && isShown(h, mode));
-
+export default function AboutHighlights() {
   const slots = highlights.flatMap((item) => {
     // A covering sticker is drawn in the slot of the card it covers.
     if (item.covers && highlights.some((h) => h.id === item.covers)) return [];
-    const sticker = coveringSticker(item.id);
+    const sticker = highlights.find((h) => h.covers === item.id);
     if (sticker) {
       return [
         <div key={item.id} className="grid">
-          <div aria-hidden="true" inert className="grid [grid-area:1/1]">
+          <CoveredCard coveredBy={sticker.view}>
             <HighlightCard item={item} />
-          </div>
-          <HighlightSticker item={sticker} />
+          </CoveredCard>
+          <ModeItem view={sticker.view} className="grid [grid-area:1/1]">
+            <HighlightSticker item={sticker} />
+          </ModeItem>
         </div>,
       ];
     }
-    if (!isShown(item, mode)) return [];
     return [
-      <div key={item.id} className="grid">
+      <ModeItem key={item.id} view={item.view} className="grid">
         {item.view === "now" ? (
           <HighlightSticker item={item} />
         ) : (
           <HighlightCard item={item} />
         )}
-      </div>,
+      </ModeItem>,
     ];
   });
 
