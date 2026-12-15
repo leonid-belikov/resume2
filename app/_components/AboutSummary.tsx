@@ -8,7 +8,7 @@ export default function AboutSummary() {
     <section className="border-t border-line pt-14 pb-12 lg:pt-25 lg:pb-16">
       <h2 className="mb-5 font-serif text-h2 font-medium text-ink">Summary</h2>
       <div className="flex flex-col gap-8">
-        <div className="flex max-w-180 flex-col gap-3.5 lg:max-w-none">
+        <div className="flex flex-col gap-3.5">
           {summaryParagraphs.map((p) =>
             p.view === "now" ? (
               <ModeItem as="p" key={p.text} view={p.view}>
