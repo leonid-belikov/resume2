@@ -2,10 +2,22 @@ import { expect, test } from "vitest";
 import {
   aboutHero,
   highlights,
+  parseViewMode,
   skillGroups,
   summaryParagraphs,
   type ViewItem,
 } from "./about";
+
+test.each([
+  [null, "now"],
+  ["", "now"],
+  ["now", "now"],
+  ["foo", "now"],
+  ["BEFORE", "now"],
+  ["before", "before"],
+])("parseViewMode(%j) is %s", (value, mode) => {
+  expect(parseViewMode(value)).toBe(mode);
+});
 
 const sections: Record<string, ViewItem[]> = {
   hero: Object.values(aboutHero),
