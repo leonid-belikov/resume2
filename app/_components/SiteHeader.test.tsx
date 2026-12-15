@@ -38,8 +38,12 @@ test("shows the view switch passed by the page", () => {
   expect(screen.getByRole("group", { name: "View mode" })).toBeDefined();
 });
 
-test("keeps the mobile menu within the full-width header", () => {
-  const { container } = render(<SiteHeader viewSwitch={<div />} />);
+test.each([
+  ["without a view switch", undefined],
+  ["with a view switch", <div key="switch" />],
+])("is sticky and holds the mobile menu edge to edge %s", (_, viewSwitch) => {
+  const { container } = render(<SiteHeader viewSwitch={viewSwitch} />);
+  expect(screen.getByRole("banner").classList.contains("sticky")).toBe(true);
   const menu = container.querySelector("#mobile-menu")!;
   expect(menu.classList.contains("inset-x-0")).toBe(true);
   // The menu is placed against the header itself, not a padded row inside it.

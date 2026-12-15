@@ -53,7 +53,7 @@
   --container-content: 70rem;
 }
 
-/* The page column: shared by the page content and the full-width /about header. */
+/* The page column: shared by the page content and the full-width header. */
 @utility page-container {
   margin-inline: auto;
   width: 100%;
