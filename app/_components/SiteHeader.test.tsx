@@ -38,6 +38,14 @@ test("shows the view switch passed by the page", () => {
   expect(screen.getByRole("group", { name: "View mode" })).toBeDefined();
 });
 
+test("keeps the mobile menu within the full-width header", () => {
+  const { container } = render(<SiteHeader viewSwitch={<div />} />);
+  const menu = container.querySelector("#mobile-menu")!;
+  expect(menu.classList.contains("inset-x-0")).toBe(true);
+  // The menu is placed against the header itself, not a padded row inside it.
+  expect(menu.closest(".relative, .sticky")?.tagName).toBe("HEADER");
+});
+
 test("marks Products as disabled with a Soon badge, not a real link", () => {
   const products = desktopNav().getByRole("link", { name: "Products Soon" });
   expect(products.tagName).toBe("SPAN");

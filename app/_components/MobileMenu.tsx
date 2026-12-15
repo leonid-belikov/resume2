@@ -7,7 +7,12 @@ import ProductsSoon from "./ProductsSoon";
 const itemClass =
   "flex min-h-13 items-center border-b border-line text-ink no-underline";
 
-export default function MobileMenu() {
+/** The panel reaches the screen edges: a header inside the page column needs an offset for that, a full-width one doesn't. */
+export default function MobileMenu({
+  fullWidthHeader = false,
+}: {
+  fullWidthHeader?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -53,7 +58,9 @@ export default function MobileMenu() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-[-20px] top-full z-20 border-b border-line bg-paper px-5 pt-1 pb-6 text-lead shadow-[0_12px_24px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+        className={`absolute top-full z-20 border-b border-line bg-paper px-5 pt-1 pb-6 text-lead shadow-[0_12px_24px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] ${
+          fullWidthHeader ? "inset-x-0" : "inset-x-[-20px]"
+        }`}
       >
         <Link href="/services" onClick={close} className={itemClass}>
           Services
