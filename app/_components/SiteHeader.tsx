@@ -45,9 +45,9 @@ export default function SiteHeader({ viewSwitch }: { viewSwitch?: ReactNode }) {
   }
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-paper/94 backdrop-blur-sm">
-      <div className="page-container flex items-center justify-between gap-2 py-2.5 md:flex-wrap md:gap-x-6 md:gap-y-3">
+      <div className="page-container flex items-center justify-between gap-2 py-2.5 md:gap-4">
         {/* Below md the switch sits at the right, next to the menu button. */}
-        <div className="flex flex-1 items-center justify-between gap-3 md:flex-none md:flex-wrap md:justify-start md:gap-x-5 md:gap-y-3">
+        <div className="flex flex-1 items-center justify-between gap-3 md:flex-none md:justify-start md:gap-5">
           {name}
           {viewSwitch}
         </div>
