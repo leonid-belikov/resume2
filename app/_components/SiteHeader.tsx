@@ -45,7 +45,9 @@ export default function SiteHeader({ viewSwitch }: { viewSwitch?: ReactNode }) {
   }
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-paper/94 backdrop-blur-sm">
-      <div className="page-container flex items-center justify-between gap-2 py-2.5 md:gap-4">
+      {/* The switch makes this row 8px taller than the standard header's, so the padding is 4px
+          smaller on each side: the header must not move when navigating between pages. */}
+      <div className="page-container flex items-center justify-between gap-2 py-1.5 md:gap-4 md:py-4">
         {/* Below md the switch sits at the right, next to the menu button. */}
         <div className="flex flex-1 items-center justify-between gap-3 md:flex-none md:justify-start md:gap-5">
           {name}
