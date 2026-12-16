@@ -33,7 +33,7 @@ export default function ViewSwitch() {
             href={option.href}
             aria-current={active || undefined}
             onClick={(event) => onClick(event, option.href)}
-            // Compact until lg: at the desktop size the header doesn't fit one row near 768px.
+            // Desktop size only from lg: at md it would push the navigation out of the row.
             className={`inline-flex min-h-11 min-w-16 items-center justify-center rounded-full px-3 py-1.5 text-small no-underline lg:min-w-20 lg:px-4 ${
               active ? option.activeClass : "text-ink-muted"
             }`}
