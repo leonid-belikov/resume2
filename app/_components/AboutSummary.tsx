@@ -1,27 +1,28 @@
-import {
-  isShown,
-  skillGroups,
-  summaryParagraphs,
-  type ViewMode,
-} from "../_content/about";
+import { skillGroups, summaryParagraphs } from "../_content/about";
 import AiMarker from "./AiMarker";
 import AiSticker from "./AiSticker";
+import ModeItem from "./ModeItem";
 
-export default function AboutSummary({ mode }: { mode: ViewMode }) {
+export default function AboutSummary() {
   return (
     <section className="border-t border-line pt-14 pb-12 lg:pt-25 lg:pb-16">
       <h2 className="mb-5 font-serif text-h2 font-medium text-ink">Summary</h2>
       <div className="flex flex-col gap-8">
-        <div className="flex max-w-180 flex-col gap-3.5 lg:max-w-none">
-          {summaryParagraphs.filter((p) => isShown(p, mode)).map((p) =>
+        <div className="flex flex-col gap-3.5">
+          {summaryParagraphs.map((p) =>
             p.view === "now" ? (
-              <p key={p.text}>
+              <ModeItem as="p" key={p.text} view={p.view}>
                 <AiMarker className="text-body/[1.75]">{p.text}</AiMarker>
-              </p>
+              </ModeItem>
             ) : (
-              <p key={p.text} className="text-body text-ink">
+              <ModeItem
+                as="p"
+                key={p.text}
+                view={p.view}
+                className="text-body text-ink"
+              >
                 {p.text}
-              </p>
+              </ModeItem>
             ),
           )}
         </div>
@@ -47,16 +48,18 @@ export default function AboutSummary({ mode }: { mode: ViewMode }) {
                 </dt>
                 <dd>
                   <ul className="flex flex-wrap gap-2 text-small/[1.3] text-ink">
-                    {group.skills.filter((s) => isShown(s, mode)).map((skill) =>
+                    {group.skills.map((skill) =>
                       skill.view === "now" ? (
-                        <AiSticker key={skill.name} name={skill.name} />
+                        <AiSticker key={skill.name} name={skill.name} view={skill.view} />
                       ) : (
-                        <li
+                        <ModeItem
+                          as="li"
                           key={skill.name}
+                          view={skill.view}
                           className="rounded-full border border-line bg-surface px-3 py-1.5"
                         >
                           {skill.name}
-                        </li>
+                        </ModeItem>
                       ),
                     )}
                   </ul>

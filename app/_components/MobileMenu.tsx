@@ -53,7 +53,7 @@ export default function MobileMenu() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-[-20px] top-full z-20 border-b border-line bg-paper px-5 pt-1 pb-6 text-lead shadow-[0_12px_24px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+        className="absolute inset-x-0 top-full z-20 border-b border-line bg-paper px-5 pt-1 pb-6 text-lead shadow-[0_12px_24px_color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
       >
         <Link href="/services" onClick={close} className={itemClass}>
           Services

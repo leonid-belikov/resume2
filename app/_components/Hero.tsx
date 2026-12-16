@@ -105,7 +105,7 @@ export default function Hero() {
             </span>
           </span>
         </h1>
-        <p className="mt-1 max-w-140 text-body text-ink lg:mt-7">
+        <p className="mt-1 text-body text-ink lg:mt-7 lg:max-w-140">
           Web development and consulting, from a single fix to a long-term
           engagement.
         </p>

@@ -8,6 +8,11 @@ export function isShown(item: ViewItem, mode: ViewMode) {
   return item.view === "both" || item.view === mode;
 }
 
+/** The `?view` query value on /about: only `before` switches away from the default `now`. */
+export function parseViewMode(value: string | null): ViewMode {
+  return value === "before" ? "before" : "now";
+}
+
 export type TextItem = ViewItem & { text: string };
 
 export type AboutHeroContent = {

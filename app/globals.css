@@ -53,6 +53,14 @@
   --container-content: 70rem;
 }
 
+/* The page column: shared by the page content and the full-width header. */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-content);
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
 /* Links look as in the canvas: underlined, soft ink. */
 @layer base {
   a {

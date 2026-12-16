@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Courier_Prime, Inter, Newsreader } from "next/font/google";
 import FooterResumeAction from "./_components/FooterResumeAction";
 import SiteFooter from "./_components/SiteFooter";
-import SiteHeader from "./_components/SiteHeader";
 import "./globals.css";
 
 // Variable names are referenced by the font tokens in globals.css.
@@ -35,10 +34,7 @@ export default function RootLayout({
       className={`${newsreader.variable} ${inter.variable} ${courierPrime.variable}`}
     >
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-ink">
-        <div className="mx-auto flex w-full max-w-content flex-1 flex-col px-[clamp(20px,5vw,64px)]">
-          <SiteHeader />
-          {children}
-        </div>
+        {children}
         <SiteFooter action={<FooterResumeAction />} />
       </body>
     </html>

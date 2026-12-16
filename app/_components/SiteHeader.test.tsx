@@ -28,6 +28,28 @@ test("links Services, About and Contact", () => {
   );
 });
 
+test("has no view switch unless one is passed", () => {
+  render(<SiteHeader />);
+  expect(screen.queryByRole("group", { name: /view mode/i })).toBeNull();
+});
+
+test("shows the view switch passed by the page", () => {
+  render(<SiteHeader viewSwitch={<div role="group" aria-label="View mode" />} />);
+  expect(screen.getByRole("group", { name: "View mode" })).toBeDefined();
+});
+
+test.each([
+  ["without a view switch", undefined],
+  ["with a view switch", <div key="switch" />],
+])("is sticky and holds the mobile menu edge to edge %s", (_, viewSwitch) => {
+  const { container } = render(<SiteHeader viewSwitch={viewSwitch} />);
+  expect(screen.getByRole("banner").classList.contains("sticky")).toBe(true);
+  const menu = container.querySelector("#mobile-menu")!;
+  expect(menu.classList.contains("inset-x-0")).toBe(true);
+  // The menu is placed against the header itself, not a padded row inside it.
+  expect(menu.closest(".relative, .sticky")?.tagName).toBe("HEADER");
+});
+
 test("marks Products as disabled with a Soon badge, not a real link", () => {
   const products = desktopNav().getByRole("link", { name: "Products Soon" });
   expect(products.tagName).toBe("SPAN");

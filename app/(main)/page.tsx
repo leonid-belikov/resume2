@@ -1,5 +1,5 @@
-import FormatCards from "./_components/FormatCards";
-import Hero from "./_components/Hero";
+import FormatCards from "../_components/FormatCards";
+import Hero from "../_components/Hero";
 
 export default function Home() {
   return (
