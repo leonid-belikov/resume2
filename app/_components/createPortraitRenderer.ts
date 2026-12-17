@@ -28,8 +28,8 @@ const float JERKS = 4.0;
 const float RANDOMNESS = 0.2;
 const float MAX_SHIFT = 0.24;
 
-// Specks across the image width: 4 px each on the 600 px image.
-const float SPECKS = 150.0;
+// Specks across the image width: 3 px each on the 600 px image.
+const float SPECKS = 200.0;
 // Share of the pixels that are noise at the front.
 const float NOISE = 0.18;
 // How far a speck can be from the place its colour comes from.
