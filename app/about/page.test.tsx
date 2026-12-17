@@ -1,4 +1,4 @@
-import { expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import {
   aboutHero,
@@ -8,10 +8,24 @@ import {
   summaryParagraphs,
   type ViewMode,
 } from "../_content/about";
+import { portraitImages } from "../_content/portrait";
 import { resumeHref } from "../_content/resume";
 import About from "./page";
 
 vi.mock("next/server", () => ({ connection: async () => {} }));
+
+// Reduced motion keeps the portrait static: jsdom has no WebGL.
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: true,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 // The page itself is async; everything it renders is not, so its result renders in jsdom.
 async function renderAbout(url = "/about") {
@@ -53,8 +67,9 @@ function expectView(mode: ViewMode) {
       isShown(card, mode),
     );
   }
-  const aiLayer = screen.getByText("AI layer").closest("[data-inactive]");
-  expect(aiLayer === null, "AI layer").toBe(mode === "now");
+  expect(screen.getByRole("img").getAttribute("alt")).toBe(
+    portraitImages[mode].alt,
+  );
 }
 
 test.each<[string, ViewMode]>([

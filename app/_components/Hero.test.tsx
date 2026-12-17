@@ -4,6 +4,16 @@ import Hero from "./Hero";
 
 const LINK_TEXT = "See how my work changed: before / now";
 
+vi.mock("./Portrait", () => ({
+  default: ({ view, current }: { view: string; current: string }) => (
+    <div data-testid="portrait" data-view={view} data-current={current} />
+  ),
+}));
+
+function portrait() {
+  return screen.getByTestId("portrait").dataset;
+}
+
 function mockReducedMotion(reduce: boolean) {
   vi.stubGlobal(
     "matchMedia",
@@ -68,6 +78,17 @@ test("rotates the ending, types the link, then marks it", () => {
 
   act(() => vi.advanceTimersByTime(700 + 38 * LINK_TEXT.length + 300));
   expect(aboutLink().getAttribute("data-marked")).toBe("true");
+});
+
+test("turns the portrait into `now` together with the final headline", () => {
+  mockReducedMotion(false);
+  render(<Hero />);
+  expect(portrait().view).toBe("now");
+  act(() => vi.advanceTimersByTime(3599));
+  expect(portrait().current).toBe("before");
+  act(() => vi.advanceTimersByTime(1));
+  expect(rotator().getAttribute("data-phase")).toBe("3");
+  expect(portrait().current).toBe("now");
 });
 
 test("shows the final state at once under reduced motion", () => {
