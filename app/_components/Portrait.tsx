@@ -6,7 +6,7 @@ import { portraitImages } from "../_content/portrait";
 import { createPortraitRenderer, type PortraitRenderer } from "./createPortraitRenderer";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
-const TRANSITION_MS = 1400;
+const TRANSITION_MS = 700;
 const FRAME_MS = 16;
 const layerClass = "absolute inset-0 size-full object-contain";
 const modes: ViewMode[] = ["before", "now"];
