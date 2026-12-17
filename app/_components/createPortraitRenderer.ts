@@ -5,7 +5,11 @@ void main() {
   gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
 }`;
 
-const fragmentHeader = `#version 300 es
+// Horizontal strips jerk sideways and flicker between the images, from top to bottom,
+// with specks of noise around the front. Every pixel, noise included, is read from
+// exactly one of the images and never blended, so the transition adds no colours.
+// At progress 0 and 1 the frame equals the image.
+const fragmentSource = `#version 300 es
 precision highp float;
 
 uniform sampler2D u_before;
@@ -13,50 +17,8 @@ uniform sampler2D u_now;
 uniform float u_progress;
 out vec4 color;
 
-float hash(vec2 p) {
-  vec3 q = fract(vec3(p.xyx) * 0.1031);
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.x + q.y) * q.z);
-}
-`;
-
-// In both effects every pixel is read from exactly one of the images, never blended,
-// so the transition adds no colours. At progress 0 and 1 the frame equals the image.
-
-// Small blocks switch in a wave from the face outwards.
-const blocksSource = `${fragmentHeader}
-// 12 x 8 px blocks on the 600 px image, like the glitches around the "now" portrait.
-const vec2 GRID = vec2(50.0, 94.0);
-const vec2 FACE = vec2(0.5, 0.53);
-// The corners of the images are empty, so the wave ends at the shoulders.
-const float FACE_TO_EDGE = 0.55;
-// Share of the transition that one block takes to shift out and back.
-const float BLOCK_TIME = 0.25;
-// 0 is a clean wave from the face, 1 is pure noise.
-const float RANDOMNESS = 0.4;
-const float MAX_SHIFT = 0.12;
-
-void main() {
-  ivec2 size = textureSize(u_before, 0);
-  vec2 block = floor(gl_FragCoord.xy / vec2(size) * GRID);
-
-  float fromFace = min(length((block + 0.5) / GRID - FACE) / FACE_TO_EDGE, 1.0);
-  float start = mix(fromFace, hash(block), RANDOMNESS) * (1.0 - BLOCK_TIME);
-  float blockProgress = clamp((u_progress - start) / BLOCK_TIME, 0.0, 1.0);
-
-  // The shift peaks when the block switches images and is 0 at both ends.
-  float push = 1.0 - abs(2.0 * blockProgress - 1.0);
-  float shift = (hash(block + 17.0) - 0.5) * push * MAX_SHIFT * float(size.x);
-  ivec2 pixel = ivec2(gl_FragCoord.xy);
-  pixel.x = clamp(pixel.x + int(round(shift)), 0, size.x - 1);
-
-  color = blockProgress < 0.5 ? texelFetch(u_before, pixel, 0) : texelFetch(u_now, pixel, 0);
-}`;
-
-// Horizontal strips jerk sideways and flicker between the images, from top to bottom.
-const glitchSource = `${fragmentHeader}
 // Each row is split into 1 to 4 strips, so their heights differ.
-const float ROWS = 24.0;
+const float ROWS = 100.0;
 const float MAX_PARTS = 4.0;
 // Share of the transition that one strip takes to settle.
 const float STRIP_TIME = 0.35;
@@ -66,8 +28,35 @@ const float JERKS = 4.0;
 const float RANDOMNESS = 0.2;
 const float MAX_SHIFT = 0.24;
 
+// Specks across the image width: 4 px each on the 600 px image.
+const float SPECKS = 150.0;
+// Share of the pixels that are noise at the front.
+const float NOISE = 0.18;
+// How far a speck can be from the place its colour comes from.
+const float NOISE_SPREAD = 0.3;
+// How many times the noise changes during the transition.
+const float NOISE_FRAMES = 24.0;
+
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+
+// Progress of a part of the image that starts to change at \`start\` (0 to 1).
+float partProgress(float start) {
+  return clamp((u_progress - start * (1.0 - STRIP_TIME)) / STRIP_TIME, 0.0, 1.0);
+}
+
+// 0 at both ends, 1 halfway.
+float peak(float progress) {
+  return 1.0 - abs(2.0 * progress - 1.0);
+}
+
 void main() {
   ivec2 size = textureSize(u_before, 0);
+  ivec2 pixel = ivec2(gl_FragCoord.xy);
+
   float position = gl_FragCoord.y / float(size.y) * ROWS;
   float row = floor(position);
   float parts = 1.0 + floor(hash(vec2(row, 5.0)) * MAX_PARTS);
@@ -75,23 +64,25 @@ void main() {
   // Whole numbers for every strip: 12 is divisible by any number of parts.
   float seed = round(strip * 12.0);
 
-  float fromTop = 1.0 - strip / ROWS;
-  float start = mix(fromTop, hash(vec2(seed, 9.0)), RANDOMNESS) * (1.0 - STRIP_TIME);
-  float stripProgress = clamp((u_progress - start) / STRIP_TIME, 0.0, 1.0);
-  float jerk = floor(stripProgress * JERKS);
+  float progress = partProgress(mix(1.0 - strip / ROWS, hash(vec2(seed, 9.0)), RANDOMNESS));
+  float jerk = floor(progress * JERKS);
+  float shift = (hash(vec2(seed, jerk + 17.0)) - 0.5) * peak(progress) * MAX_SHIFT;
+  bool switched = hash(vec2(seed, jerk + 31.0)) < progress;
 
-  // The shift is 0 at both ends.
-  float push = 1.0 - abs(2.0 * stripProgress - 1.0);
-  float shift = (hash(vec2(seed, jerk + 17.0)) - 0.5) * push * MAX_SHIFT * float(size.x);
-  ivec2 pixel = ivec2(gl_FragCoord.xy);
-  pixel.x = clamp(pixel.x + int(round(shift)), 0, size.x - 1);
+  int speckSize = max(size.x / int(SPECKS), 1);
+  ivec2 speck = pixel / speckSize;
+  vec2 speckSeed = vec2(speck) + vec2(floor(u_progress * NOISE_FRAMES) * 37.0, 0.0);
+  float speckProgress = partProgress(1.0 - float(speck.y * speckSize) / float(size.y));
+  if (hash(speckSeed) < NOISE * peak(speckProgress)) {
+    // The whole speck takes the colour of one pixel.
+    pixel = speck * speckSize;
+    shift = (hash(speckSeed + vec2(0.0, 211.0)) - 0.5) * NOISE_SPREAD;
+    switched = hash(speckSeed + vec2(0.0, 431.0)) < 0.5;
+  }
 
-  bool switched = hash(vec2(seed, jerk + 31.0)) < stripProgress;
+  pixel.x = clamp(pixel.x + int(round(shift * float(size.x))), 0, size.x - 1);
   color = switched ? texelFetch(u_now, pixel, 0) : texelFetch(u_before, pixel, 0);
 }`;
-
-const fragmentSources = { blocks: blocksSource, glitch: glitchSource };
-const EFFECT: keyof typeof fragmentSources = "glitch";
 
 export type PortraitRenderer = {
   /** Draws one frame: 0 is the `before` image, 1 is `now`. */
@@ -103,7 +94,7 @@ function createProgram(gl: WebGL2RenderingContext) {
   const program = gl.createProgram();
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertexSource],
-    [gl.FRAGMENT_SHADER, fragmentSources[EFFECT]],
+    [gl.FRAGMENT_SHADER, fragmentSource],
   ] as const) {
     const shader = gl.createShader(type);
     if (!shader) throw new Error("Portrait shader was not created");
