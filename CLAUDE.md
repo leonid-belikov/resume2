@@ -95,3 +95,4 @@ Everything in the repository is English, with no Russian: code and comments, bra
 - Logic: add tests together with the code.
 - UI: verify by build and screenshot.
 - UI: compare each section with the design board's values (spacing, sizes, alignment) and list every mismatch; a downscaled full-page screenshot alone does not prove a match. If the board's values are not available in the session, ask the human for them before comparing, and do not report a match without them.
+- UI: before saying the branch is ready, list the lower bound of every breakpoint the change uses and the shared elements it touches (header, footer). For each, check that rows fit without wrapping and that shared elements keep the same position on every page, and say how it was checked: a screenshot or a calculation. A calculation is a hypothesis, not proof. List problems of the design board itself separately.
