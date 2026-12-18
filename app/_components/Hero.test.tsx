@@ -1,17 +1,25 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
+import { portraitImages } from "../_content/portrait";
+import { createPortraitRenderer } from "./createPortraitRenderer";
 import Hero from "./Hero";
 
 const LINK_TEXT = "See how my work changed: before / now";
 
-vi.mock("./Portrait", () => ({
-  default: ({ view, current }: { view: string; current: string }) => (
-    <div data-testid="portrait" data-view={view} data-current={current} />
-  ),
-}));
+// jsdom has no WebGL and does not decode images.
+vi.mock("./createPortraitRenderer", () => ({ createPortraitRenderer: vi.fn() }));
+const decode = vi.fn();
 
-function portrait() {
-  return screen.getByTestId("portrait").dataset;
+// The portrait layer on screen: an image or the canvas during the transition.
+function visiblePortrait() {
+  const layers = {
+    before: document.querySelector(`img[src="${portraitImages.before.src}"]`),
+    now: document.querySelector(`img[src="${portraitImages.now.src}"]`),
+    canvas: document.querySelector("canvas"),
+  };
+  return Object.entries(layers)
+    .filter(([, el]) => el!.classList.contains("opacity-100"))
+    .map(([name]) => name);
 }
 
 function mockReducedMotion(reduce: boolean) {
@@ -36,6 +44,12 @@ function aboutLink() {
 
 beforeEach(() => {
   vi.useFakeTimers();
+  HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue({});
+  // Images never finish loading unless a test lets them, so the other tests
+  // see no portrait state updates.
+  decode.mockReturnValue(new Promise(() => {}));
+  HTMLImageElement.prototype.decode = decode;
+  vi.mocked(createPortraitRenderer).mockReturnValue({ draw: vi.fn(), dispose: vi.fn() });
 });
 
 afterEach(() => {
@@ -80,15 +94,21 @@ test("rotates the ending, types the link, then marks it", () => {
   expect(aboutLink().getAttribute("data-marked")).toBe("true");
 });
 
-test("turns the portrait into `now` together with the final headline", () => {
+test("turns the portrait into `now` together with the final headline", async () => {
   mockReducedMotion(false);
+  decode.mockResolvedValue(undefined);
   render(<Hero />);
-  expect(portrait().view).toBe("now");
-  act(() => vi.advanceTimersByTime(3599));
-  expect(portrait().current).toBe("before");
-  act(() => vi.advanceTimersByTime(1));
+  await act(() => vi.advanceTimersByTimeAsync(3599));
+  expect(visiblePortrait()).toEqual(["before"]);
+
+  // React commits the final phase when act ends; only then can the frames run.
+  await act(() => vi.advanceTimersByTimeAsync(1));
   expect(rotator().getAttribute("data-phase")).toBe("3");
-  expect(portrait().current).toBe("now");
+  await act(() => vi.advanceTimersByTimeAsync(100));
+  expect(visiblePortrait()).toEqual(["canvas"]);
+
+  await act(() => vi.advanceTimersByTimeAsync(1000));
+  expect(visiblePortrait()).toEqual(["now"]);
 });
 
 test("shows the final state at once under reduced motion", () => {
@@ -97,4 +117,5 @@ test("shows the final state at once under reduced motion", () => {
   expect(rotator().getAttribute("data-phase")).toBe("3");
   expect(aboutLink().getAttribute("data-marked")).toBe("true");
   expect(aboutLink().textContent).toBe(LINK_TEXT + LINK_TEXT);
+  expect(visiblePortrait()).toEqual(["now"]);
 });
