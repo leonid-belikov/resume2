@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import ArrowIcon from "./ArrowIcon";
+import Portrait from "./Portrait";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 const ROTATING = ["shaping ideas.", "approving plans.", "reviewing code."];
 const FINAL = "leading agents.";
@@ -12,22 +14,6 @@ const HOLD_MS = 1200;
 const TYPE_DELAY_MS = 700;
 const TYPE_STEP_MS = 38;
 const MARK_DELAY_MS = 300;
-
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_QUERY).matches,
-    () => false,
-  );
-}
 
 // Classes for a rotating word in slot `i` while `phase` is shown.
 function slotClass(i: number, phase: number) {
@@ -73,7 +59,6 @@ export default function Hero() {
   const shownPhase = reduced ? FINAL_PHASE : phase;
   const typed = reduced ? LINK_TEXT : LINK_TEXT.slice(0, count);
   const isMarked = reduced || marked;
-  const layerOn = reduced || count > 0;
 
   // The final state is also set in CSS so it shows before hydration.
   return (
@@ -120,27 +105,11 @@ export default function Hero() {
       </div>
 
       <div className="flex justify-center [grid-area:portrait] lg:self-end">
-        <div className="relative flex aspect-[4/5] w-full max-w-50 items-center justify-center rounded-media border border-line bg-placeholder lg:max-w-70">
-          <span className="text-label text-ink-muted">[PORTRAIT]</span>
-          <div
-            aria-hidden="true"
-            className={`absolute top-[16%] left-[20%] flex h-[26%] w-3/5 items-center justify-center gap-1.5 rounded-tile border-[1.5px] border-dashed border-ai-accent bg-ai-accent/8 text-label text-ai-accent transition-[opacity,scale] duration-1400 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none ${layerOn ? "scale-100 opacity-100" : "scale-96 opacity-0"}`}
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinejoin="round"
-              className="flex-none"
-            >
-              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" />
-            </svg>
-            [AI ELEMENT]
-          </div>
-        </div>
+        <Portrait
+          view="now"
+          current={shownPhase === FINAL_PHASE ? "now" : "before"}
+          className="max-w-50 lg:max-w-70"
+        />
       </div>
 
       <Link

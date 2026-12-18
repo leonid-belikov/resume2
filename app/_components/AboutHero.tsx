@@ -1,5 +1,6 @@
 import { aboutHero } from "../_content/about";
 import { resumeHref } from "../_content/resume";
+import AboutPortrait from "./AboutPortrait";
 import AiMarker from "./AiMarker";
 import ModeItem from "./ModeItem";
 
@@ -7,7 +8,8 @@ export default function AboutHero() {
   const { name, title, aiLine, availability } = aboutHero;
   return (
     <section className="flex flex-col items-center gap-8 pt-10 pb-14 lg:flex-row lg:gap-12 lg:py-25">
-      <div className="flex min-w-0 flex-1 flex-col items-center self-stretch text-center lg:justify-end">
+      {/* From lg the text keeps its width and the portrait shrinks, so the resume row does not wrap. */}
+      <div className="flex min-w-0 flex-1 flex-col items-center self-stretch text-center lg:min-w-max lg:justify-end">
         <ModeItem as="div" view={name.view}>
           <h1 className="font-serif text-display font-medium tracking-[-0.01em] text-ink">
             {name.text}
@@ -52,20 +54,7 @@ export default function AboutHero() {
       </div>
 
       <div className="order-first flex w-full justify-center lg:order-none lg:w-auto lg:flex-[0_1_320px]">
-        <div className="relative flex aspect-[4/5] w-full max-w-45 items-center justify-center rounded-media border border-line bg-placeholder lg:max-w-80">
-          <span className="text-label text-ink-muted">[PORTRAIT]</span>
-          <ModeItem
-            view="now"
-            className="absolute inset-x-[18%] top-[22%] flex h-[16%] items-center justify-center rounded-full border-2 border-dashed border-ai-accent"
-          >
-            <span
-              aria-hidden="true"
-              className="bg-placeholder px-1.5 text-xs text-ai-accent"
-            >
-              AI layer
-            </span>
-          </ModeItem>
-        </div>
+        <AboutPortrait className="max-w-45 lg:max-w-80" />
       </div>
     </section>
   );
