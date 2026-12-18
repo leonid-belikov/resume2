@@ -105,8 +105,6 @@ export default function Portrait({
         const { src, src2x, alt } = portraitImages[mode];
         const resting = mode === view;
         return (
-          // next/image is not set up for this site, see CLAUDE.md.
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             key={mode}
             ref={mode === "before" ? beforeRef : nowRef}
