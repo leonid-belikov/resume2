@@ -44,6 +44,7 @@ Update this section when folders are added.
 - Component tests live next to the component; script tests live in `tests/`.
 - `npm test` runs all tests once; `npm run test:watch` runs them in watch mode.
 - Async Server Components cannot be rendered by Vitest; cover them with E2E tests.
+- Do not mock the project's own components in tests. Replace only what jsdom lacks (WebGL, image decoding) and framework APIs, at the lowest boundary.
 
 ## Language
 
@@ -58,6 +59,7 @@ Everything in the repository is English, with no Russian: code and comments, bra
 - Keep commits small. Stage explicit paths (`git add <files>`), never `git add -A`.
 - Before saying the branch is ready, run every available check (tests, lint, typecheck, build) and fix failures.
 - Never push and never merge. When the branch is ready, say so and wait; after the human pushes, open the PR with `gh pr create`.
+- Right after opening a PR, start a background watch on it (comments, inline comments, reviews, pushes, CI, state) and read what is already there. Keep it running until the PR is merged or closed. Report new activity; do not change code in response to a review comment unless the comment explicitly asks for it. After review fixes, update the PR description if it no longer matches the diff: it becomes the squash commit message.
 - After the PR is merged, do not switch branches, pull or delete branches. Cleanup is done by the human; if asked, reply with the commands to run instead.
 - PR description: what and why, assumptions, how it was verified (for each acceptance criterion of the issue: the evidence, or "not verifiable before merge"; when the diff itself is the evidence, as for docs or config changes, write "see the diff"), issues noticed out of scope, `Fixes <ISSUE-ID>`.
 - Start every PR comment or reply you post with `🤖 **Claude Code:**`.
