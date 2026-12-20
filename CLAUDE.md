@@ -25,7 +25,7 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 ## Folder structure
 
 - `app/`: Next.js App Router routes and their component tests (`*.test.tsx`, next to the component); `globals.css` holds Tailwind, the design tokens and the `page-container` utility. The root `layout.tsx` renders the footer; the header comes from the route.
-- `app/(main)/`: route group for pages with the standard header (`layout.tsx`), such as the home page.
+- `app/(main)/`: route group for pages with the standard header (`layout.tsx`): the home page and `services/`.
 - `app/about/`: renders the header itself to add the Before / Now view switch to it; the view mode comes from `?view`, so the page renders per request.
 - `app/_components/`: shared components (site header, mobile menu, footer, home and about page sections) and their tests. One component per file, named after the component, including small helpers used by a single parent. `createPortraitRenderer.ts` holds the WebGL2 code and shaders of the hero portrait transition.
 - `app/_content/`: typed site content shared between components and pages (engagement formats, contacts, about page content with its `view` marks, portrait images per view, resume path). Keep site content (lists, links, contacts, copy reused across pages) here as typed exports, not inline in components; tests import the same data instead of repeating literals.
