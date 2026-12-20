@@ -1,6 +1,6 @@
 # Brief: portfolio site
 
-Updated: 2026-12-08. This is the project's Intent: goal, audience, site structure, content and MVP criteria. Agent rules and technical conventions live in `CLAUDE.md`.
+Updated: 2026-12-20. This is the project's Intent: goal, audience, site structure, content and MVP criteria. Agent rules and technical conventions live in `CLAUDE.md`.
 
 ## Goal and audience
 - Primary audience: clients looking for web development or consulting. The site is a services showcase: who Leonid is, what he offers, how to get in touch.
@@ -37,17 +37,13 @@ Updated: 2026-12-08. This is the project's Intent: goal, audience, site structur
 ## Hosting and environments
 - Repository: https://github.com/leonid-belikov/resume2
 - Test environment: Cloudflare Worker `resume2-test` on `workers.dev`, deployed via CI on pushes to `main`.
-- Production environment: Cloudflare Worker `resume2-production` on `workers.dev`, deployed via CI on pushed `v*` tags. Rollback: `docs/rollback.md`.
-- Later: production on a custom domain (a separate task).
+- Production environment: Cloudflare Worker `resume2-production` on https://leonidbelikov.com, deployed via CI on pushed `v*` tags. Rollback: `docs/rollback.md`.
 
 ## Design
 - No mockups yet. Direction and references are discussed after the stack is chosen. Figma MCP is connected when needed, via `.mcp.json`.
 
 ## CV
-- The PDF CV is in `public/` and is used at the start. It will be revised before the production release.
-
-## Open questions
-- Production domain is not chosen yet (a separate task).
+- The PDF CV is in `public/`.
 
 ## MVP acceptance criteria
 - The home page and the placeholder project page open via links and work on mobile and desktop.
