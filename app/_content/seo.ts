@@ -37,7 +37,7 @@ export const pageSeo: Record<"home" | "services" | "about", PageSeo> = {
   },
 };
 
-/** The text in the image repeats the job title and the keywords: redraw it when they change. */
+/** The text in the image repeats the job title and the offer from the home hero: redraw it when they change. */
 export const ogImage = {
   url: "/static/og-image.png",
   width: 1200,

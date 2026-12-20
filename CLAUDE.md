@@ -26,13 +26,13 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 
 ## Folder structure
 
-- `app/`: Next.js App Router routes and their component tests (`*.test.tsx`, next to the component); `globals.css` holds Tailwind, the design tokens and the `page-container` utility. The root `layout.tsx` renders the footer; the header comes from the route.
+- `app/`: Next.js App Router routes and their component tests (`*.test.tsx`, next to the component); `globals.css` holds Tailwind, the design tokens and the `page-container` utility. The root `layout.tsx` renders the footer and sets the shared metadata; the header comes from the route. `sitemap.ts` and `robots.ts` generate `/sitemap.xml` and `/robots.txt`.
 - `app/(main)/`: route group for pages with the standard header (`layout.tsx`): the home page and `services/`.
 - `app/about/`: renders the header itself to add the Before / Now view switch to it; the view mode comes from `?view`, so the page renders per request.
 - `app/_components/`: shared components (site header, mobile menu, footer, home and about page sections) and their tests. One component per file, named after the component, including small helpers used by a single parent. `createPortraitRenderer.ts` holds the WebGL2 code and shaders of the hero portrait transition.
-- `app/_content/`: typed site content shared between components and pages (role title, engagement formats, contacts, about page content with its `view` marks, portrait images per view, resume path). Keep site content (lists, links, contacts, copy reused across pages) here as typed exports, not inline in components; tests import the same data instead of repeating literals.
-- `app/_lib/`: server-side helpers and their tests (`siteEnv.ts`: the environment flag).
-- `public/`: static files served as Workers assets, including the PDF CV that the site offers as a download (`Leonid-Belikov-Resume.pdf`) and the hero portrait images in `static/`; `_headers` sets caching headers for them.
+- `app/_content/`: typed site content shared between components and pages (role title, engagement formats, contacts, about page content with its `view` marks, portrait images per view, resume path, SEO data in `seo.ts`: production URL, keywords, page titles and descriptions, sharing image). Keep site content (lists, links, contacts, copy reused across pages) here as typed exports, not inline in components; tests import the same data instead of repeating literals.
+- `app/_lib/`: server-side helpers and their tests (`siteEnv.ts`: the environment flag; `siteMetadata.ts`: metadata shared by all pages, with `noindex` outside production).
+- `public/`: static files served as Workers assets, including the PDF CV that the site offers as a download (`Leonid-Belikov-Resume.pdf`) and, in `static/`, the hero portrait images and the Open Graph image (`og-image.png`; its text repeats the job title and the offer from the home hero); `_headers` sets caching headers for them.
 - Root config: `next.config.ts`, `open-next.config.ts` (OpenNext adapter), `wrangler.jsonc` (Worker and environments), `vitest.config.mts` and `vitest.setup.ts` (tests), `postcss.config.mjs` (Tailwind), `tsconfig.json`, `eslint.config.mjs`, `.nvmrc` (Node version for CI and local development).
 - `docs/`: `brief.md` (project intent), `rollback.md` (production rollback procedure).
 - `tests/`: unit tests for scripts (`*.test.ts`).
