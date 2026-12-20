@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import FormatSection from "../../_components/FormatSection";
 import {
   engagementFormats,
   servicesCta,
   servicesIntro,
 } from "../../_content/formats";
+import { pageSeo } from "../../_content/seo";
+
+export const metadata: Metadata = {
+  title: pageSeo.services.title,
+  description: pageSeo.services.description,
+};
 
 export default function Services() {
   return (
