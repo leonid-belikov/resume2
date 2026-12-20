@@ -69,7 +69,7 @@ export const engagementFormats: EngagementFormat[] = [
 
 export const servicesIntro = {
   title: "Services",
-  text: "Frontend development — from a single fix to a long-term place in your team. Pick the format that fits your task, or write to me and we'll choose together.",
+  text: "Web development — from a single fix to a long-term place in your team. Pick the format that fits your task, or write to me and we'll choose together.",
 };
 
 export const servicesCta = {
