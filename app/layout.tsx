@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Courier_Prime, Inter, Newsreader } from "next/font/google";
 import FooterResumeAction from "./_components/FooterResumeAction";
 import SiteFooter from "./_components/SiteFooter";
+import { siteMetadata } from "./_lib/siteMetadata";
 import "./globals.css";
 
 // Variable names are referenced by the font tokens in globals.css.
@@ -18,10 +19,9 @@ const courierPrime = Courier_Prime({
   variable: "--font-courier-prime",
 });
 
-export const metadata: Metadata = {
-  title: "Leonid Belikov",
-  description: "Frontend developer portfolio.",
-};
+export function generateMetadata(): Metadata {
+  return siteMetadata();
+}
 
 export default function RootLayout({
   children,
