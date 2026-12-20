@@ -8,8 +8,14 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  // Deploy only through an environment; `test` becomes the Worker `resume2-test`.
+  // Deploy only through an environment; each becomes the Worker `resume2-<env>`.
+  // SITE_ENV must match the value in the npm scripts, which set it for the build.
   "env": {
-    "test": {}
+    "test": {
+      "vars": { "SITE_ENV": "test" }
+    },
+    "production": {
+      "vars": { "SITE_ENV": "production" }
+    }
   }
 }

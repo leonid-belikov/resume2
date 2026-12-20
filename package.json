@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "opennextjs-cloudflare build --env=test && opennextjs-cloudflare preview --env=test",
-    "deploy": "opennextjs-cloudflare build --env=test && opennextjs-cloudflare deploy --env=test",
+    "preview": "SITE_ENV=test opennextjs-cloudflare build --env=test && opennextjs-cloudflare preview --env=test",
+    "deploy": "SITE_ENV=test opennextjs-cloudflare build --env=test && opennextjs-cloudflare deploy --env=test",
+    "deploy:production": "SITE_ENV=production opennextjs-cloudflare build --env=production && opennextjs-cloudflare deploy --env=production",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
