@@ -17,17 +17,11 @@ export default function Services() {
       {engagementFormats.map((format) => (
         <FormatSection key={format.id} format={format} />
       ))}
-      <div className="flex flex-col items-center gap-6 border-t border-line pt-10 text-center lg:pt-14">
-        <p className="max-w-140 font-serif text-subtitle text-ink">
-          {servicesCta.text}
-        </p>
-        <a
-          href="#contact"
-          className="inline-flex min-h-11 w-full max-w-100 items-center justify-center rounded-full bg-ink px-[22px] text-ui text-paper no-underline lg:w-auto"
-        >
-          {servicesCta.linkLabel}
-        </a>
-      </div>
+      {/* No button: the contact block is right below, in the footer. */}
+      <p className="border-t border-line pt-10 text-center font-serif text-subtitle text-ink lg:pt-14">
+        {servicesCta.question} <br />
+        {servicesCta.answer}
+      </p>
     </main>
   );
 }

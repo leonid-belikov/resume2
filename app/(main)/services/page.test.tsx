@@ -38,10 +38,9 @@ test.each(engagementFormats)("shows the details of $title", (format) => {
   expect(block("How we start").getByText(format.start)).toBeDefined();
 });
 
-test("links the call to action to the contact block", () => {
+test("ends with the call to action, right above the footer", () => {
   render(<Services />);
-  expect(screen.getByText(servicesCta.text)).toBeDefined();
-  expect(
-    screen.getByRole("link", { name: servicesCta.linkLabel }).getAttribute("href"),
-  ).toBe("#contact");
+  expect(screen.getByRole("main").lastElementChild?.textContent).toBe(
+    `${servicesCta.question} ${servicesCta.answer}`,
+  );
 });

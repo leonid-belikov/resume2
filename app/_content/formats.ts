@@ -73,6 +73,6 @@ export const servicesIntro = {
 };
 
 export const servicesCta = {
-  text: "Not sure which format fits? Write to me and we'll figure it out together.",
-  linkLabel: "Discuss a project",
+  question: "Not sure which format fits?",
+  answer: "Write to me and we'll figure it out together.",
 };
