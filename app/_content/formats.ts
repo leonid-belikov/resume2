@@ -72,7 +72,7 @@ export const formatCtaLabel = "Discuss a project";
 
 export const servicesIntro = {
   title: "Services",
-  text: "Web development — from a single fix to a long-term place in your team. Pick the format that fits your task, or write to me and we'll choose together.",
+  text: "Web development — from a single fix to a long-term place in your team. I work mainly in React and TypeScript, add AI features, and can take on the backend and CI/CD around them. Pick the format that fits your task, or write to me and we'll choose together.",
 };
 
 export const servicesCta = {

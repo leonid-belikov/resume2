@@ -1,3 +1,5 @@
+import { roleTitle } from "./role";
+
 /** Which /about view shows an item: `before` is the work without agents, `now` adds the agentic workflow. */
 export type View = "both" | "before" | "now";
 export type ViewMode = Exclude<View, "both">;
@@ -24,10 +26,10 @@ export type AboutHeroContent = {
 
 export const aboutHero: AboutHeroContent = {
   name: { text: "Leonid Belikov", view: "both" },
-  title: { text: "Senior Frontend Engineer", view: "both" },
+  title: { text: roleTitle, view: "both" },
   aiLine: { text: "Now amplified by Agentic SDLC", view: "now" },
   availability: {
-    text: "Open to Senior Frontend / Product Engineer roles",
+    text: "Open to new roles",
     additionalText: "Remote or Belgrade",
     view: "both",
   },
@@ -39,7 +41,7 @@ export const summaryParagraphs: TextItem[] = [
     view: "both",
   },
   {
-    text: "At Instories, my last full-time role, I built the frontend of a web video editor that includes in-browser processing of user video, real-time editing, AI tools and billing.",
+    text: "At Instories, my last full-time role, I built the frontend of a web video editor that includes in-browser processing of user video, real-time editing, AI features (background removal, cutting long videos into shorts) and billing.",
     view: "both",
   },
   {

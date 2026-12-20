@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { portraitImages } from "../_content/portrait";
+import { roleTitle } from "../_content/role";
 import { createPortraitRenderer } from "./createPortraitRenderer";
 import Hero from "./Hero";
 
@@ -69,6 +70,14 @@ test("exposes only the final headline to assistive tech", () => {
   for (const word of ["shaping ideas.", "approving plans.", "reviewing code."]) {
     expect(screen.getByText(word).getAttribute("aria-hidden")).toBe("true");
   }
+});
+
+test("names the role in the subtitle", () => {
+  mockReducedMotion(false);
+  render(<Hero />);
+  // The default normalizer turns non-breaking spaces in the DOM into spaces.
+  const role = roleTitle.replace(/\s+/g, " ");
+  expect(screen.getByText(role, { exact: false }).tagName).toBe("P");
 });
 
 test("links to /about with the full text before typing starts", () => {

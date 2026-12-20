@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { roleTitle } from "../_content/role";
 import ArrowIcon from "./ArrowIcon";
 import Portrait from "./Portrait";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
@@ -91,8 +92,8 @@ export default function Hero() {
           </span>
         </h1>
         <p className="mt-1 text-body text-ink lg:mt-7 lg:max-w-140">
-          Web development and consulting, from a single fix to a long-term
-          engagement.
+          {roleTitle}. Web development and consulting, from a single fix to a
+          long-term engagement.
         </p>
         <div className="mt-1 flex justify-center lg:justify-start">
           <a
