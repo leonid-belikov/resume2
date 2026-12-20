@@ -28,7 +28,7 @@ All traffic moves to the selected version. No build runs.
 npx wrangler deployments status --env production
 ```
 
-The active version must be the selected one. Open https://resume2-production.leonidbelikov.workers.dev and check the pages that were broken.
+The active version must be the selected one. Open https://leonidbelikov.com and check the pages that were broken.
 
 ## 4. Fix forward
 
