@@ -12,7 +12,7 @@ export default function FormatBlock({
 }) {
   return (
     <div>
-      <h3 className="mb-2.5 flex items-center gap-2.5 font-serif text-card-title font-medium text-ink-soft">
+      <h3 className="mb-2.5 flex items-center gap-2.5 font-serif text-card-title font-medium text-ink-muted">
         <svg
           aria-hidden="true"
           width="20"
