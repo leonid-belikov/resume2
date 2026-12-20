@@ -1,7 +1,7 @@
 import type { EngagementFormat } from "../_content/formats";
 
 const blockTitleClass =
-  "mb-2.5 text-label font-medium tracking-[0.08em] text-ink-muted uppercase";
+  "mb-2.5 font-serif text-card-title font-medium text-ink";
 
 export default function FormatSection({ format }: { format: EngagementFormat }) {
   const titleId = `${format.id}-title`;
