@@ -67,6 +67,9 @@ export const engagementFormats: EngagementFormat[] = [
   },
 ];
 
+/** Button in every format section on /services. */
+export const formatCtaLabel = "Discuss a project";
+
 export const servicesIntro = {
   title: "Services",
   text: "Web development — from a single fix to a long-term place in your team. Pick the format that fits your task, or write to me and we'll choose together.",

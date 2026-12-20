@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import {
   engagementFormats,
+  formatCtaLabel,
   servicesCta,
   servicesIntro,
 } from "../../_content/formats";
@@ -36,6 +37,9 @@ test.each(engagementFormats)("shows the details of $title", (format) => {
   expect(items.map((item) => item.textContent)).toEqual(format.included);
   expect(block("Timing and rhythm").getByText(format.timing)).toBeDefined();
   expect(block("How we start").getByText(format.start)).toBeDefined();
+  expect(
+    section.getByRole("link", { name: formatCtaLabel }).getAttribute("href"),
+  ).toBe("#contact");
 });
 
 test("ends with the call to action, right above the footer", () => {

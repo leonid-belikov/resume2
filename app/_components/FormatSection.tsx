@@ -1,4 +1,4 @@
-import type { EngagementFormat } from "../_content/formats";
+import { formatCtaLabel, type EngagementFormat } from "../_content/formats";
 import FormatBlock from "./FormatBlock";
 
 const checklistIcon =
@@ -34,6 +34,14 @@ export default function FormatSection({ format }: { format: EngagementFormat }) 
         <FormatBlock title="How we start" iconPath={messageIcon}>
           <p>{format.start}</p>
         </FormatBlock>
+      </div>
+      <div className="mt-8 flex justify-center lg:justify-start">
+        <a
+          href="#contact"
+          className="inline-flex min-h-11 w-full max-w-100 items-center justify-center rounded-full border border-line-strong bg-surface px-[22px] text-ui text-ink no-underline lg:w-auto"
+        >
+          {formatCtaLabel}
+        </a>
       </div>
     </section>
   );
