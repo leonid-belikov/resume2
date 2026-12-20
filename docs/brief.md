@@ -37,6 +37,7 @@ Updated: 2026-12-08. This is the project's Intent: goal, audience, site structur
 ## Hosting and environments
 - Repository: https://github.com/leonid-belikov/resume2
 - Test environment: Cloudflare Worker `resume2-test` on `workers.dev`, deployed via CI on pushes to `main`.
+- Production environment: Cloudflare Worker `resume2-production` on `workers.dev`, deployed via CI on pushed `v*` tags. Rollback: `docs/rollback.md`.
 - Later: production on a custom domain (a separate task).
 
 ## Design

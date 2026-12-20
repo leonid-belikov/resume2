@@ -8,8 +8,10 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 
 - Next.js (App Router), built with the OpenNext adapter (`@opennextjs/cloudflare`) and served by Cloudflare Workers at the root path.
 - Pages are prerendered unless they read request data; request-time rendering runs in the Worker.
-- Wrangler config: `wrangler.jsonc`. Deploy only through a named environment; `test` is the Worker `resume2-test` on `workers.dev`.
+- Wrangler config: `wrangler.jsonc`. Deploy only through a named environment: `test` is the Worker `resume2-test`, `production` is `resume2-production`, both on `workers.dev`.
 - `npm run preview` runs the build in the local Workers runtime; `npm run deploy` deploys `test` (CI does this on pushes to `main`).
+- Production is released only by CI, when the human pushes a `v*` tag (`npm run deploy:production`). Never push tags. Rollback: `docs/rollback.md`.
+- `SITE_ENV` (`test` | `production`) is set twice per environment, with the same value: in `wrangler.jsonc` for the runtime and in the npm script for the build. Read it only through `isProductionSite()` in `app/_lib/siteEnv.ts`; unset means non-production.
 - Workers Free plan: the compressed Worker must stay under 3 MiB.
 - OpenNext caching (ISR, incremental cache) and image optimization are not set up, so do not use `next/image` with the default loader or ISR.
 - Styling: Tailwind CSS v4. Design tokens live in the `@theme` block of `app/globals.css`; components use token utilities, never hex values. Type sizes are mobile-first: base values are mobile, larger ones apply from `md`. Fonts load via `next/font/google` in `app/layout.tsx`.
@@ -29,12 +31,13 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 - `app/about/`: renders the header itself to add the Before / Now view switch to it; the view mode comes from `?view`, so the page renders per request.
 - `app/_components/`: shared components (site header, mobile menu, footer, home and about page sections) and their tests. One component per file, named after the component, including small helpers used by a single parent. `createPortraitRenderer.ts` holds the WebGL2 code and shaders of the hero portrait transition.
 - `app/_content/`: typed site content shared between components and pages (role title, engagement formats, contacts, about page content with its `view` marks, portrait images per view, resume path). Keep site content (lists, links, contacts, copy reused across pages) here as typed exports, not inline in components; tests import the same data instead of repeating literals.
+- `app/_lib/`: server-side helpers and their tests (`siteEnv.ts`: the environment flag).
 - `public/`: static files served as Workers assets, including the PDF CV that the site offers as a download (`Leonid-Belikov-Resume.pdf`) and the hero portrait images in `static/`; `_headers` sets caching headers for them.
 - Root config: `next.config.ts`, `open-next.config.ts` (OpenNext adapter), `wrangler.jsonc` (Worker and environments), `vitest.config.mts` and `vitest.setup.ts` (tests), `postcss.config.mjs` (Tailwind), `tsconfig.json`, `eslint.config.mjs`, `.nvmrc` (Node version for CI and local development).
-- `docs/`: `brief.md` (project intent).
+- `docs/`: `brief.md` (project intent), `rollback.md` (production rollback procedure).
 - `tests/`: unit tests for scripts (`*.test.ts`).
 - `.claude/`: shared Claude Code settings (`settings.json`), including the rules that keep `.env` files unreadable.
-- `.github/workflows/`: GitHub Actions CI (`ci.yml`): lint, typecheck, test and build on pull requests to `main` and pushes to `main`; job `deploy` deploys the `test` Worker on pushes to `main` and manual runs, using Cloudflare secrets of the GitHub environment `test`.
+- `.github/workflows/`: GitHub Actions CI (`ci.yml`): lint, typecheck, test and build on pull requests to `main`, pushes to `main` and pushed `v*` tags; job `deploy` deploys the `test` Worker on pushes to `main` and manual runs; job `deploy-production` deploys the `production` Worker on pushed `v*` tags. Each deploy job uses Cloudflare secrets of the GitHub environment with the same name as the Wrangler environment.
 
 Update this section when folders are added.
 
