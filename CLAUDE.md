@@ -54,6 +54,7 @@ Everything in the repository is English, with no Russian: code and comments, bra
 
 - Plan first and wait for explicit approval, unless the request fully determines the diff (no choices about what to add, remove or rewrite).
 - When a plan adds or changes content types in `app/_content/`, show the TypeScript types in the plan and tie each field to an acceptance criterion or the design.
+- UI: for each interactive element, state in the plan what the user sees after using it in the final layout. If nothing visible happens, raise it before approval, even when an acceptance criterion asks for the element.
 - Work on a new branch named `<type>/agt-<N>-<topic>`, where `AGT-<N>` is the Linear issue (e.g. `chore/agt-5-linear-mcp`). Never commit to `main`.
 - Create and edit files with the Edit and Write tools, not with shell redirection, heredocs, `sed -i` or scripts. Exceptions: commands that create or change files as a side effect (package installs and lockfiles, codegen, builds, linters and formatters with `--fix` or `--write`), and moving or deleting files with `git mv` and `git rm`.
 - Keep commits small. Stage explicit paths (`git add <files>`), never `git add -A`.
@@ -97,4 +98,4 @@ Everything in the repository is English, with no Russian: code and comments, bra
 - Logic: add tests together with the code.
 - UI: verify by build and screenshot.
 - UI: compare each section with the design board's values (spacing, sizes, alignment) and list every mismatch; a downscaled full-page screenshot alone does not prove a match. If the board's values are not available in the session, ask the human for them before comparing, and do not report a match without them.
-- UI: before saying the branch is ready, list the lower bound of every breakpoint the change uses and the shared elements it touches (header, footer). For each, check that rows fit without wrapping and that shared elements keep the same position on every page, and say how it was checked: a screenshot or a calculation. A calculation is a hypothesis, not proof. List problems of the design board itself separately.
+- UI: before saying the branch is ready, list the lower bound of every breakpoint the change uses and the shared elements it touches (header, footer). For each, check that rows fit without wrapping and that shared elements keep the same position on every page, and say how it was checked: a screenshot or a calculation. A calculation is a hypothesis, not proof. After review fixes that change layout or styles, repeat the check for the changed elements, and do not call the PR ready to merge until the human confirms the result or provides new screenshots. List problems of the design board itself separately.
