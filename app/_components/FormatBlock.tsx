@@ -23,7 +23,8 @@ export default function FormatBlock({
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="flex-none text-ink"
+          // Raised to center the icon on the capital letters, not on the line box.
+          className="flex-none -translate-y-0.5 text-ink"
         >
           <path d={iconPath} />
         </svg>
