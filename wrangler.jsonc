@@ -15,6 +15,10 @@
       "vars": { "SITE_ENV": "test" }
     },
     "production": {
+      "routes": [{ "pattern": "leonidbelikov.com", "custom_domain": true }],
+      "workers_dev": false,
+      // Not covered by workers_dev: an enabled setting would stay on.
+      "preview_urls": false,
       "vars": { "SITE_ENV": "production" }
     }
   }

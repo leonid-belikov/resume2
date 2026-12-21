@@ -8,7 +8,7 @@ Product intent (goal, audience, site structure, content, MVP criteria) is in `do
 
 - Next.js (App Router), built with the OpenNext adapter (`@opennextjs/cloudflare`) and served by Cloudflare Workers at the root path.
 - Pages are prerendered unless they read request data; request-time rendering runs in the Worker.
-- Wrangler config: `wrangler.jsonc`. Deploy only through a named environment: `test` is the Worker `resume2-test`, `production` is `resume2-production`, both on `workers.dev`.
+- Wrangler config: `wrangler.jsonc`. Deploy only through a named environment: `test` is the Worker `resume2-test` on `workers.dev`, `production` is `resume2-production` on `leonidbelikov.com` only.
 - `npm run preview` runs the build in the local Workers runtime; `npm run deploy` deploys `test` (CI does this on pushes to `main`).
 - Production is released only by CI, when the human pushes a `v*` tag (`npm run deploy:production`). Never push tags. Rollback: `docs/rollback.md`.
 - `SITE_ENV` (`test` | `production`) is set twice per environment, with the same value: in `wrangler.jsonc` for the runtime and in the npm script for the build. Read it only through `isProductionSite()` in `app/_lib/siteEnv.ts`; unset means non-production.
